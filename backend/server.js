@@ -4,7 +4,8 @@ const WebSocket = require('ws');
 const cors = require('cors');
 const jwt = require('jsonwebtoken');
 
-const SECRET_KEY = 'revelio-super-secret';
+// Set SECRET_KEY to keep sessions across restarts; otherwise a random one is used.
+const SECRET_KEY = process.env.SECRET_KEY || require('crypto').randomBytes(32).toString('hex');
 
 const app = express();
 app.use(cors());
